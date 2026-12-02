@@ -26,7 +26,7 @@ class OrderProcessorTest {
                 Order Status: PENDING
                 Details: Order is currently pending processing.
                 """;
-        assertEquals(expected, processor.process(new OrderStatus.Pending()));
+        assertEquals(expected, processor.process(new Pending()));
     }
 
     @Test
@@ -35,7 +35,7 @@ class OrderProcessorTest {
                 Order Status: PAID
                 Details: Payment ID: PAY-123, Amount: $99.99
                 """;
-        OrderStatus status = new OrderStatus.Paid("PAY-123", new BigDecimal("99.99"));
+        OrderStatus status = new Paid("PAY-123", new BigDecimal("99.99"));
         assertEquals(expected, processor.process(status));
     }
 
@@ -45,7 +45,7 @@ class OrderProcessorTest {
                 Order Status: SHIPPED
                 Details: Tracking Code: TRK-777, Dispatch Date: 2026-12-02
                 """;
-        OrderStatus status = new OrderStatus.Shipped("TRK-777", LocalDate.of(2026, 12, 2));
+        OrderStatus status = new Shipped("TRK-777", LocalDate.of(2026, 12, 2));
         assertEquals(expected, processor.process(status));
     }
 
@@ -55,7 +55,7 @@ class OrderProcessorTest {
                 Order Status: CANCELLED
                 Details: Reason: Customer request
                 """;
-        OrderStatus status = new OrderStatus.Cancelled("Customer request");
+        OrderStatus status = new Cancelled("Customer request");
         assertEquals(expected, processor.process(status));
     }
 
@@ -74,31 +74,31 @@ class OrderProcessorTest {
     @Test
     void paidNullPaymentIdThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Paid(null, BigDecimal.TEN));
+                () -> new Paid(null, BigDecimal.TEN));
     }
 
     @Test
     void paidBlankPaymentIdThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Paid("   ", BigDecimal.TEN));
+                () -> new Paid("   ", BigDecimal.TEN));
     }
 
     @Test
     void paidNullAmountThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Paid("PAY-1", null));
+                () -> new Paid("PAY-1", null));
     }
 
     @Test
     void paidZeroAmountThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Paid("PAY-1", BigDecimal.ZERO));
+                () -> new Paid("PAY-1", BigDecimal.ZERO));
     }
 
     @Test
     void paidNegativeAmountThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Paid("PAY-1", new BigDecimal("-5")));
+                () -> new Paid("PAY-1", new BigDecimal("-5")));
     }
 
     //Валідація Shipped
@@ -106,19 +106,19 @@ class OrderProcessorTest {
     @Test
     void shippedNullTrackingCodeThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Shipped(null, LocalDate.now()));
+                () -> new Shipped(null, LocalDate.now()));
     }
 
     @Test
     void shippedBlankTrackingCodeThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Shipped("  ", LocalDate.now()));
+                () -> new Shipped("  ", LocalDate.now()));
     }
 
     @Test
     void shippedNullDateThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Shipped("TRK-1", null));
+                () -> new Shipped("TRK-1", null));
     }
 
     //Валідація Cancelled
@@ -126,12 +126,12 @@ class OrderProcessorTest {
     @Test
     void cancelledNullReasonThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Cancelled(null));
+                () -> new Cancelled(null));
     }
 
     @Test
     void cancelledBlankReasonThrows() {
         assertThrows(IllegalArgumentException.class,
-                () -> new OrderStatus.Cancelled("  "));
+                () -> new Cancelled("  "));
     }
 }
