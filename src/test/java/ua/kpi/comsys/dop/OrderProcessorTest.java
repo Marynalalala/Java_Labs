@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Тести OrderProcessor: усі гілки switch, null та валідація записів. */
 class OrderProcessorTest {
 
     private OrderProcessor processor;
@@ -18,7 +19,7 @@ class OrderProcessorTest {
         processor = new OrderProcessor();
     }
 
-    //process(): усі гілки switch
+    // process(): усі гілки switch
 
     @Test
     void processPending() {
@@ -59,7 +60,7 @@ class OrderProcessorTest {
         assertEquals(expected, processor.process(status));
     }
 
-    //process(): null
+    // process(): null
 
     @Test
     void processNullThrows() {
@@ -69,7 +70,7 @@ class OrderProcessorTest {
         assertEquals("Status cannot be null", ex.getMessage());
     }
 
-    //Валідація Paid
+    // Валідація Paid
 
     @Test
     void paidNullPaymentIdThrows() {
@@ -101,7 +102,7 @@ class OrderProcessorTest {
                 () -> new Paid("PAY-1", new BigDecimal("-5")));
     }
 
-    //Валідація Shipped
+    // Валідація Shipped
 
     @Test
     void shippedNullTrackingCodeThrows() {
@@ -121,7 +122,7 @@ class OrderProcessorTest {
                 () -> new Shipped("TRK-1", null));
     }
 
-    //Валідація Cancelled
+    // Валідація Cancelled
 
     @Test
     void cancelledNullReasonThrows() {

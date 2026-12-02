@@ -2,6 +2,12 @@ package ua.kpi.comsys.dop;
 
 import java.math.BigDecimal;
 
+/**
+ * Замовлення оплачено.
+ *
+ * @param paymentId ідентифікатор платежу
+ * @param amount    сума оплати
+ */
 public record Paid(String paymentId, BigDecimal amount) implements OrderStatus {
     public Paid {
         if (paymentId == null || paymentId.isBlank()) {
